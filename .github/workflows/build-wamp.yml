@@ -32,15 +32,15 @@ jobs:
       - name: Build WAMP web
         env:
           VITE_BASE_PATH: './'
-        run: pnpm build
+        run: pnpm build:file
 
       - name: Include license
-        run: cp LICENSE dist/LICENSE
+        run: cp LICENSE dist-file/LICENSE
 
       - name: Upload WAMP web
         uses: actions/upload-artifact@v4
         with:
           name: lottery-wamp
-          path: dist/
+          path: dist-file/
           if-no-files-found: error
           retention-days: 30
