@@ -1,0 +1,46 @@
+
+name: Build WAMP Web
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build WAMP web
+        env:
+          VITE_BASE_PATH: /lottery/
+        run: pnpm build
+
+      - name: Include license
+        run: cp LICENSE dist/LICENSE
+
+      - name: Upload WAMP web
+        uses: actions/upload-artifact@v4
+        with:
+          name: lottery-wamp
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
